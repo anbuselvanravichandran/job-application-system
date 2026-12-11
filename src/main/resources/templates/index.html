@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <div class="form-card">
+
+        <div class="form-header">
+            <div class="header-icon">💼</div>
+            <h1>Job Application</h1>
+            <p>Take the next step in your career</p>
+        </div>
+
+        <form id="applicationForm" novalidate>
+
+            <!-- PERSONAL INFORMATION -->
+            <div class="section-title">
+                <span>01</span>
+                <div>
+                    <h2>Personal Information</h2>
+                    <p>Tell us about yourself</p>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">
+                        Full Name
+                        <span class="required-star" title="Mandatory field">*</span>
+                    </label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter your full name"
+                           autocomplete="name" maxlength="80" required>
+                    <small class="field-error" id="nameError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">
+                        Age
+                        <span class="required-star" title="Mandatory field">*</span>
+                    </label>
+                    <input type="number" id="age" name="age"
+                           placeholder="Enter your age"
+                           min="18" max="60" step="1" required>
+                    <small class="field-error" id="ageError"></small>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">
+                        Email Address
+                        <span class="required-star" title="Mandatory field">*</span>
+                    </label>
+                    <input type="email" id="email" name="email"
+                           placeholder="example@gmail.com"
+                           autocomplete="email" maxlength="120" required>
+                    <small class="field-error" id="emailError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">
+                        Phone Number
+                        <span class="required-star" title="Mandatory field">*</span>
+                    </label>
+                    <input type="tel" id="phone" name="phone"
+                           placeholder="10-digit phone number"
+                           maxlength="10" minlength="10"
+                           inputmode="numeric" autocomplete="tel" required>
+                    <small class="field-error" id="phoneError"></small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    Gender
+                    <span class="required-star" title="Mandatory field">*</span>
+                </label>
+                <div class="custom-select" data-name="gender">
+                    <div class="select-selected" tabindex="0" role="button"
+                         aria-haspopup="listbox" aria-expanded="false">
+                        <span>Select Gender</span>
+                        <span class="arrow">⌄</span>
+                    </div>
+                    <div class="select-options" role="listbox">
+                        <div class="select-option" data-value="Male" role="option">Male</div>
+                        <div class="select-option" data-value="Female" role="option">Female</div>
+                        <div class="select-option" data-value="Other" role="option">Other</div>
+                    </div>
+                </div>
+                <input type="hidden" id="gender" name="gender" required>
+                <small class="field-error" id="genderError"></small>
+            </div>
+
+            <!-- EDUCATION -->
+            <div class="section-title">
+                <span>02</span>
+                <div>
+                    <h2>Education</h2>
+                    <p>Share your academic background</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    College
+                    <span class="required-star" title="Mandatory field">*</span>
+                </label>
+                <div class="custom-select" data-name="college">
+                    <div class="select-selected" tabindex="0" role="button"
+                         aria-haspopup="listbox" aria-expanded="false">
+                        <span>Select your college</span>
+                        <span class="arrow">⌄</span>
+                    </div>
+                    <div class="select-options" role="listbox">
+                        <div class="select-option" data-value="SRM Institute of Science and Technology" role="option">SRM Institute of Science and Technology</div>
+                        <div class="select-option" data-value="Anna University" role="option">Anna University</div>
+                        <div class="select-option" data-value="VIT University" role="option">VIT University</div>
+                        <div class="select-option" data-value="Sathyabama Institute of Science and Technology" role="option">Sathyabama Institute of Science and Technology</div>
+                        <div class="select-option" data-value="Saveetha Engineering College" role="option">Saveetha Engineering College</div>
+                        <div class="select-option" data-value="SSN College of Engineering" role="option">SSN College of Engineering</div>
+                        <div class="select-option" data-value="Rajalakshmi Engineering College" role="option">Rajalakshmi Engineering College</div>
+                        <div class="select-option" data-value="Hindustan Institute of Technology" role="option">Hindustan Institute of Technology</div>
+                        <div class="select-option" data-value="Loyola-ICAM College of Engineering" role="option">Loyola-ICAM College of Engineering</div>
+                        <div class="select-option" data-value="Panimalar Engineering College" role="option">Panimalar Engineering College</div>
+                    </div>
+                </div>
+                <input type="hidden" id="college" name="college" required>
+                <small class="field-error" id="collegeError"></small>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>
+                        Degree
+                        <span class="required-star" title="Mandatory field">*</span>
+                    </label>
+                    <div class="custom-select" data-name="degree">
+                        <div class="select-selected" tabindex="0" role="button"
+                             aria-haspopup="listbox" aria-expanded="false">
+                            <span>Select Degree</span>
+                            <span class="arrow">⌄</span>
+                        </div>
+                        <div class="select-options" role="listbox">
+                            <div class="select-option" data-value="B.E" role="option">B.E</div>
+                            <div class="select-option" data-value="B.Tech" role="option">B.Tech</div>
+                            <div class="select-option" data-value="B.Sc" role="option">B.Sc</div>
+                            <div class="select-option" data-value="BCA" role="option">BCA</div>
+                            <div class="select-option" data-value="MCA" role="option">MCA</div>
+                            <div class="select-option" data-value="M.Tech" role="option">M.Tech</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="degree" name="degree" required>
+                    <small class="field-error" id="degreeError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        Department
+                        <span class="required-star" title="Mandatory field">*</span>
+                    </label>
+                    <div class="custom-select" data-name="department">
+                        <div class="select-selected" tabindex="0" role="button"
+                             aria-haspopup="listbox" aria-expanded="false">
+                            <span>Select Department</span>
+                            <span class="arrow">⌄</span>
+                        </div>
+                        <div class="select-options" role="listbox">
+                            <div class="select-option" data-value="Computer Science Engineering" role="option">Computer Science Engineering</div>
+                            <div class="select-option" data-value="Information Technology" role="option">Information Technology</div>
+                            <div class="select-option" data-value="Electronics and Communication" role="option">Electronics and Communication</div>
+                            <div class="select-option" data-value="Electrical Engineering" role="option">Electrical Engineering</div>
+                            <div class="select-option" data-value="Mechanical Engineering" role="option">Mechanical Engineering</div>
+                            <div class="select-option" data-value="Civil Engineering" role="option">Civil Engineering</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="department" name="department" required>
+                    <small class="field-error" id="departmentError"></small>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="tenth">
+                        10th Percentage
+                        <span class="required-star" title="Mandatory field">*</span>
+                    </label>
+                    <input type="number" id="tenth" name="tenth"
+                           placeholder="Minimum 60%" min="60" max="100"
+                           step="0.01" required>
+                    <small class="field-error" id="tenthError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="twelfth">
+                        12th Percentage
+                        <span class="required-star" title="Mandatory field">*</span>
+                    </label>
+                    <input type="number" id="twelfth" name="twelfth"
+                           placeholder="Minimum 60%" min="60" max="100"
+                           step="0.01" required>
+                    <small class="field-error" id="twelfthError"></small>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="cgpa">
+                        CGPA
+                        <span class="required-star" title="Mandatory field">*</span>
+                    </label>
+                    <input type="text" id="cgpa" name="cgpa"
+                           placeholder="Minimum 6.0"
+                           inputmode="decimal" autocomplete="off"
+                           maxlength="4" required>
+                    <small class="field-error" id="cgpaError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        Graduation Year
+                        <span class="required-star" title="Mandatory field">*</span>
+                    </label>
+                    <div class="custom-select" data-name="graduationYear">
+                        <div class="select-selected" tabindex="0" role="button"
+                             aria-haspopup="listbox" aria-expanded="false">
+                            <span>Select Year</span>
+                            <span class="arrow">⌄</span>
+                        </div>
+                        <div class="select-options year-options" role="listbox">
+                            <div class="select-option" data-value="1990" role="option">1990</div>
+                            <div class="select-option" data-value="1991" role="option">1991</div>
+                            <div class="select-option" data-value="1992" role="option">1992</div>
+                            <div class="select-option" data-value="1993" role="option">1993</div>
+                            <div class="select-option" data-value="1994" role="option">1994</div>
+                            <div class="select-option" data-value="1995" role="option">1995</div>
+                            <div class="select-option" data-value="1996" role="option">1996</div>
+                            <div class="select-option" data-value="1997" role="option">1997</div>
+                            <div class="select-option" data-value="1998" role="option">1998</div>
+                            <div class="select-option" data-value="1999" role="option">1999</div>
+                            <div class="select-option" data-value="2000" role="option">2000</div>
+                            <div class="select-option" data-value="2001" role="option">2001</div>
+                            <div class="select-option" data-value="2002" role="option">2002</div>
+                            <div class="select-option" data-value="2003" role="option">2003</div>
+                            <div class="select-option" data-value="2004" role="option">2004</div>
+                            <div class="select-option" data-value="2005" role="option">2005</div>
+                            <div class="select-option" data-value="2006" role="option">2006</div>
+                            <div class="select-option" data-value="2007" role="option">2007</div>
+                            <div class="select-option" data-value="2008" role="option">2008</div>
+                            <div class="select-option" data-value="2009" role="option">2009</div>
+                            <div class="select-option" data-value="2010" role="option">2010</div>
+                            <div class="select-option" data-value="2011" role="option">2011</div>
+                            <div class="select-option" data-value="2012" role="option">2012</div>
+                            <div class="select-option" data-value="2013" role="option">2013</div>
+                            <div class="select-option" data-value="2014" role="option">2014</div>
+                            <div class="select-option" data-value="2015" role="option">2015</div>
+                            <div class="select-option" data-value="2016" role="option">2016</div>
+                            <div class="select-option" data-value="2017" role="option">2017</div>
+                            <div class="select-option" data-value="2018" role="option">2018</div>
+                            <div class="select-option" data-value="2019" role="option">2019</div>
+                            <div class="select-option" data-value="2020" role="option">2020</div>
+                            <div class="select-option" data-value="2021" role="option">2021</div>
+                            <div class="select-option" data-value="2022" role="option">2022</div>
+                            <div class="select-option" data-value="2023" role="option">2023</div>
+                            <div class="select-option" data-value="2024" role="option">2024</div>
+                            <div class="select-option" data-value="2025" role="option">2025</div>
+                            <div class="select-option" data-value="2026" role="option">2026</div>
+                            <div class="select-option" data-value="2027" role="option">2027</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="graduationYear" name="graduationYear" required>
+                    <small class="field-error" id="graduationYearError"></small>
+                </div>
+            </div>
+
+            <!-- SKILLS -->
+            <div class="section-title">
+                <span>03</span>
+                <div>
+                    <h2>Skills</h2>
+                    <p>Tell us about your technical skills</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="skills">
+                    Technical Skills
+                    <span class="required-star" title="Mandatory field">*</span>
+                </label>
+                <input type="text" id="skills" name="skills"
+                       placeholder="Example: Java, HTML, CSS, Spring Boot"
+                       maxlength="500" required>
+                <small class="field-error" id="skillsError"></small>
+            </div>
+
+            <!-- RESUME -->
+            <div class="section-title">
+                <span>04</span>
+                <div>
+                    <h2>Resume</h2>
+                    <p>Upload your latest resume</p>
+                </div>
+            </div>
+
+            <div class="upload-box" id="uploadBox">
+                <input type="file" id="resume" name="resume"
+                       accept=".pdf,.doc,.docx" required>
+                <label for="resume">
+                    <div class="upload-icon">↑</div>
+                    <strong id="uploadText">Upload your resume</strong>
+                    <small id="uploadSubtext">PDF, DOC or DOCX • Maximum 5MB</small>
+                </label>
+            </div>
+            <small class="field-error upload-error" id="resumeError"></small>
+
+            <!-- ABOUT -->
+            <div class="form-group">
+                <label for="about">About Yourself</label>
+                <textarea id="about" name="about" rows="5"
+                          maxlength="2000"
+                          placeholder="Tell us briefly about yourself..."></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <span id="buttonText">Submit Application</span>
+                <span id="loader" class="loader"></span>
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<!-- SUCCESS POPUP -->
+<div id="successModal" class="success-modal" aria-hidden="true">
+    <div class="success-modal-box" role="dialog" aria-modal="true"
+         aria-labelledby="successTitle">
+        <div class="success-icon">✓</div>
+        <h2 id="successTitle">Application Submitted!</h2>
+        <p>Your application has been submitted successfully.</p>
+        <button type="button" id="successCloseBtn">OK</button>
+    </div>
+</div>
+
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>
